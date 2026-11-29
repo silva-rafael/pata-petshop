@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurações gerais da loja, banner, entregas, PIX e contatos.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "bannerTitle": { "type": "string", "maxLength": 140 },
+        "bannerSubtitle": { "type": "string", "maxLength": 320 },
+        "bannerCta": { "type": "string", "maxLength": 60 },
+        "bannerImageUrl": { "type": "string", "maxLength": 500 },
+        "promoStripText": { "type": "string", "maxLength": 180 },
+        "address": { "type": "string", "maxLength": 250 },
+        "cityState": { "type": "string", "maxLength": 120 },
+        "openingHours": { "type": "string", "maxLength": 160 },
+        "pickupInstructions": { "type": "string", "maxLength": 400 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 250 },
+        "facebookUrl": { "type": "string", "maxLength": 250 },
+        "pixKey": { "type": "string", "maxLength": 160 },
+        "pixHolderName": { "type": "string", "maxLength": 120 },
+        "bankInfo": { "type": "string", "maxLength": 300 },
+        "acceptedPayments": { "type": "array", "description": "Lista de métodos aceitos (máx 4)" },
+        "deliveryNeighborhoods": { "type": "array", "description": "Bairros atendidos com taxa e prazo" },
+        "defaultDeliveryFee": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "minOrderValue": { "type": "number" },
+        "stockPolicy": { "type": "string", "enum": ["on_confirm", "on_payment"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "whatsappNumber", "address", "openingHours", "stockPolicy", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoria do catálogo do petshop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "displayOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Marca fabricante dos produtos.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto disponível na loja virtual do petshop.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "images": { "type": "array", "description": "URLs de imagens do produto (máx 8)" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "variants": { "type": "array", "description": "Variações de peso, tamanho, sabor ou modelo (máx 12)" },
+        "salesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "description", "price", "categoryId", "categoryName", "brandId", "brandName", "images", "stock", "minStock", "active", "featured", "bestSeller", "newArrival", "variants", "salesCount", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido realizado pelo cliente na loja virtual.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "idempotencyKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "deliveryMethod": { "type": "string", "enum": ["pickup", "delivery"] },
+        "address": { "type": "object" },
+        "paymentMethod": { "type": "string", "enum": ["pix", "credit_card", "debit_card", "cash"] },
+        "needsChange": { "type": "boolean" },
+        "changeFor": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_confirmation",
+            "confirmed",
+            "awaiting_payment",
+            "preparing",
+            "ready_for_pickup",
+            "out_for_delivery",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "items": { "type": "array", "description": "Itens do pedido (máx 50)" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "internalNotes": { "type": "string", "maxLength": 600 },
+        "stockDeducted": { "type": "boolean" },
+        "statusHistory": { "type": "array", "description": "Histórico de alterações de status (máx 40)" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "idempotencyKey", "customerName", "customerPhone", "deliveryMethod", "paymentMethod", "needsChange", "changeFor", "paymentStatus", "status", "items", "subtotal", "deliveryFee", "total", "stockDeducted", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Cadastro de cliente com histórico consolidado (acesso restrito à equipe).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "object" },
+        "totalOrders": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "lastOrderAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "totalOrders", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Histórico de movimentações de estoque (entrada, saída, ajuste, pedido).",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "variantLabel": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["in", "out", "adjustment", "order_deduction", "order_reversal"] },
+        "quantity": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "type", "quantity", "previousStock", "newStock", "reason", "actorEmail", "createdAt"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Usuário administrativo com nível de permissão (admin, manager, attendant).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "manager", "attendant"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro imutável de ações administrativas.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "actorRole": { "type": "string", "enum": ["admin", "manager", "attendant"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "actorName", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Configuração única da loja (/settings/store)."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias de produtos do petshop."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Marcas disponíveis no catálogo."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo completo de produtos com estoque e variações."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos de clientes com proteção de PII e histórico."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Base de clientes (PII restrito à equipe autorizada)."
+    },
+    "/stock_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Log de entradas, saídas e ajustes de estoque."
+    },
+    "/staff_users/{staffEmail}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Controle de acesso RBAC indexado por e-mail verificado."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Auditoria imutável de operações administrativas."
+    }
+  }
+}
